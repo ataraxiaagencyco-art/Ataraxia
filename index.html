@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ataraxia Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type ="image/jpg" href="Header logo.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    <!-- Epic Neural Background -->
+    <div class="neural-background"></div>
+    
+    <!-- Floating Geometric Shapes -->
+    <div class="geometric-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Neural Network Lines -->
+    <div class="neural-lines">
+        <div class="neural-line"></div>
+        <div class="neural-line"></div>
+        <div class="neural-line"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass">
+       <nav>
+        <a href="#home" class="logo">
+        <img src="logo102.jpeg" alt="Ataraxia Logo" class="logo-img">
+        </a>
+    
+        <ul class="nav-links">
+        <li><a href="#features">Portfolio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><a href="#contact">Connect</a></li>
+        </ul>
+    
+        <div class="mobile-menu-toggle">
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+        </div>
+        </nav>
+        <div class="mobile-nav">
+            <a href="#features">Portfolio</a>
+            <a href="services.html">Services</a>
+            <a href="aboutus.html">About us</a>
+            <a href="#contact">Connect</a>
+        </div>     
+        <!--Mobile Menu END-->
+    </header>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-subtitle">Where Growth & Peace Coexist</div>
+            <h1>Ataraxia Solutions</h1>
+            
+            <div class="hero-description">
+                <p>Ataraxia Solutions helps businesses, creators, and professionals grow through smart systems, data-driven marketing, and creative automation.
+                    We simplify digital growth — so you can focus on what matters most: results.</p>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#contact" class="cta-button">Begin Now</a>
+                <a href="aboutus.html" class="cta-button secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Section 2: Diagonal Features -->
+   
+
+
+    
+<!--Planet shape ataraxia-->
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        let rotation = 0;
+        let sphereRotationY = 0;
+        let sphereRotationX = 0;
+        let particles = [];
+        let isPaused = false;
+        let hoveredBox = null;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+        }
+
+        const achievements = [
+            { 
+                label: 'Digital Marketing', 
+                sublabel: 'Client-Based Results', 
+                value: '+350%', 
+                angle: 0,
+                color: '#a855f7',
+                glow: 'rgba(168, 85, 247, 0.6)'
+            },
+            { 
+                label: 'Automation', 
+                sublabel: 'Client-Based Results', 
+                value: '+92%', 
+                angle: Math.PI / 2,
+                color: '#a855f7',
+                glow: 'rgba(168, 85, 247, 0.6)'
+            },
+            { 
+                label: 'Web Development', 
+                sublabel: 'Client-Based Results', 
+                value: '+240%', 
+                angle: Math.PI,
+                color: '#a855f7',
+                glow: 'rgba(168, 85, 247, 0.6)'
+            },
+            { 
+                label: 'Business Consultation', 
+                sublabel: 'Client-Based Results', 
+                value: '+96%', 
+                angle: (3 * Math.PI) / 2,
+                color: '#a855f7',
+                glow: 'rgba(168, 85, 247, 0.6)'
+            },
+            { 
+                label: 'Branding', 
+                sublabel: 'Client-Based Results', 
+                value: '+420%', 
+                angle: -Math.PI / 4,
+                color: '#a855f7',
+                glow: 'rgba(168, 85, 247, 0.6)'
+            }
+        ];
+
+        function isPointInBox(px, py, boxX, boxY, boxWidth, boxHeight) {
+            return px >= boxX && px <= boxX + boxWidth && py >= boxY && py <= boxY + boxHeight;
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const orbitRadius = Math.min(canvas.width, canvas.height) * 0.35;
+
+            let foundHover = false;
+
+            achievements.forEach((achievement, index) => {
+                const angle = achievement.angle + rotation;
+                const x = centerX + Math.cos(angle) * orbitRadius;
+                const y = centerY + Math.sin(angle) * orbitRadius * 0.25;
+
+                const boxWidth = 180;
+                const boxHeight = 70;
+                const boxX = x - boxWidth / 2;
+                const boxY = y - boxHeight / 2;
+
+                if (isPointInBox(mouseX, mouseY, boxX, boxY, boxWidth, boxHeight)) {
+                    foundHover = true;
+                    hoveredBox = index;
+                    isPaused = true;
+                    canvas.style.cursor = 'pointer';
+                }
+            });
+
+            if (!foundHover) {
+                hoveredBox = null;
+                isPaused = false;
+                canvas.style.cursor = 'default';
+            }
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            hoveredBox = null;
+            isPaused = false;
+            canvas.style.cursor = 'default';
+        });
+
+        function draw() {
+           ctx.fillStyle = 'rgba(0, 0, 0, 0.0)';
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw particles
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.fillStyle = `rgba(255, 105, 180, ${p.opacity * 0.3})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const orbitRadius = Math.min(canvas.width, canvas.height) * 0.35;
+            const sphereRadius = Math.min(canvas.width, canvas.height) * 0.2;
+
+            // Draw orbital rings
+            for (let i = 0; i < 3; i++) {
+                const alpha = 0.12 - i * 0.03;
+                
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = 'rgba(255, 105, 180, 0.3)';
+                ctx.strokeStyle = `rgba(255, 105, 180,${alpha})`;
+                ctx.lineWidth = 1.5;
+                
+                ctx.beginPath();
+                ctx.ellipse(
+                    centerX, 
+                    centerY, 
+                    orbitRadius + i * 20, 
+                    orbitRadius * 0.25 + i * 8, 
+                    rotation * 0.1, 
+                    0, 
+                    Math.PI * 2
+                );
+                ctx.stroke();
+            }
+            
+            ctx.shadowBlur = 0;
+
+            // Draw central sphere
+            const sphereGradient = ctx.createRadialGradient(
+                centerX - sphereRadius * 0.3, 
+                centerY - sphereRadius * 0.3, 
+                0, 
+                centerX, 
+                centerY, 
+                sphereRadius
+            );
+            sphereGradient.addColorStop(0, '#4B0082');
+            sphereGradient.addColorStop(0.3, '#4B0082');
+            sphereGradient.addColorStop(0.7, '#4B0082');
+            sphereGradient.addColorStop(1, '#4B0082');
+            
+            ctx.shadowBlur = 40;
+            ctx.shadowColor = 'rgba(255, 0, 225, 0.8)';
+            ctx.fillStyle = sphereGradient;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, sphereRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw grid texture with 3D rotation
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = 'rgba(255, 0, 225, 0.3)';
+            ctx.lineWidth = 1;
+            
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            
+            // Vertical lines (longitude)
+            for (let i = 0; i < 16; i++) {
+                const angle = (i / 16) * Math.PI * 2;
+                
+                ctx.beginPath();
+                let firstPoint = true;
+                for (let j = -90; j <= 90; j += 3) {
+                    const latRad = (j * Math.PI) / 180;
+                    let yCoord = Math.sin(latRad) * sphereRadius;
+                    const r = Math.cos(latRad) * sphereRadius;
+                    
+                    const rotatedAngle = angle + sphereRotationY;
+                    let xCoord = Math.cos(rotatedAngle) * r;
+                    let zCoord = Math.sin(rotatedAngle) * r;
+                    
+                    const tempY = yCoord;
+                    yCoord = tempY * Math.cos(sphereRotationX) - zCoord * Math.sin(sphereRotationX);
+                    zCoord = tempY * Math.sin(sphereRotationX) + zCoord * Math.cos(sphereRotationX);
+                    
+                    const perspective = 1 / (1 + zCoord / (sphereRadius * 3));
+                    const px = xCoord * perspective;
+                    const py = yCoord * perspective;
+                    
+                    if (zCoord > -sphereRadius * 0.2) {
+                        if (firstPoint) {
+                            ctx.moveTo(px, py);
+                            firstPoint = false;
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    } else {
+                        firstPoint = true;
+                    }
+                }
+                ctx.stroke();
+            }
+            
+            // Horizontal lines (latitude)
+            for (let i = -3; i <= 3; i++) {
+                if (i === 0) continue;
+                const latAngle = (i / 4) * Math.PI / 2;
+                const yBase = Math.sin(latAngle) * sphereRadius;
+                const radius = Math.cos(latAngle) * sphereRadius;
+                
+                ctx.beginPath();
+                let firstPoint = true;
+                for (let j = 0; j <= 360; j += 3) {
+                    const angle = (j * Math.PI / 180);
+                    
+                    const rotatedAngle = angle + sphereRotationY;
+                    let xCoord = Math.cos(rotatedAngle) * radius;
+                    let zCoord = Math.sin(rotatedAngle) * radius;
+                    let yCoord = yBase;
+                    
+                    const tempY = yCoord;
+                    yCoord = tempY * Math.cos(sphereRotationX) - zCoord * Math.sin(sphereRotationX);
+                    zCoord = tempY * Math.sin(sphereRotationX) + zCoord * Math.cos(sphereRotationX);
+                    
+                    const perspective = 1 / (1 + zCoord / (sphereRadius * 3));
+                    const px = xCoord * perspective;
+                    const py = yCoord * perspective;
+                    
+                    if (zCoord > -sphereRadius * 0.2) {
+                        if (firstPoint) {
+                            ctx.moveTo(px, py);
+                            firstPoint = false;
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    } else {
+                        firstPoint = true;
+                    }
+                }
+                ctx.stroke();
+            }
+            
+            ctx.restore();
+
+            // Rim light
+            const rimGradient = ctx.createRadialGradient(
+                centerX, centerY, sphereRadius * 0.7,
+                centerX, centerY, sphereRadius
+            );
+            rimGradient.addColorStop(0, 'rgba(216, 180, 254, 0)');
+            rimGradient.addColorStop(0.8, 'rgba(216, 180, 254, 0.3)');
+            rimGradient.addColorStop(1, 'rgba(216, 180, 254, 0.6)');
+            
+            ctx.fillStyle = rimGradient;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, sphereRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw achievement boxes
+            achievements.forEach((achievement, index) => {
+                const angle = achievement.angle + rotation;
+                const x = centerX + Math.cos(angle) * orbitRadius;
+                const y = centerY + Math.sin(angle) * orbitRadius * 0.25;
+
+                // Connection line
+                const lineGradient = ctx.createLinearGradient(centerX, centerY, x, y);
+                lineGradient.addColorStop(0, 'rgba(168, 85, 247, 0.05)');
+                lineGradient.addColorStop(1, 'rgba(168, 85, 247, 0.3)');
+                
+                ctx.strokeStyle = lineGradient;
+                ctx.lineWidth = 1;
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = 'rgba(168, 85, 247, 0.3)';
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // Draw box
+                const boxWidth = 180;
+                const boxHeight = 70;
+                const boxX = x - boxWidth / 2;
+                const boxY = y - boxHeight / 2;
+                const radius = 8;
+
+                const isHovered = hoveredBox === index;
+                
+                ctx.shadowBlur = isHovered ? 25 : 15;
+                ctx.shadowColor = achievement.glow;
+
+                ctx.fillStyle = isHovered ? 'rgba(20, 15, 35, 0.95)' : 'rgba(10, 10, 20, 0.8)';
+                ctx.beginPath();
+                ctx.roundRect(boxX, boxY, boxWidth, boxHeight, radius);
+                ctx.fill();
+
+                const borderGradient = ctx.createLinearGradient(boxX, boxY, boxX + boxWidth, boxY + boxHeight);
+                borderGradient.addColorStop(0, achievement.color);
+                borderGradient.addColorStop(0.5, isHovered ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.2)');
+                borderGradient.addColorStop(1, achievement.color);
+                
+                ctx.strokeStyle = borderGradient;
+                ctx.lineWidth = isHovered ? 2 : 1.5;
+                ctx.beginPath();
+                ctx.roundRect(boxX, boxY, boxWidth, boxHeight, radius);
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+
+                // Text
+                ctx.fillStyle = '#ffffff';
+                ctx.font = isHovered ? 'bold 11px Inter, sans-serif' : '11px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(achievement.label, x, y - 10);
+                
+                ctx.fillStyle = 'rgba(180, 180, 200, 0.6)';
+                ctx.font = '9px Inter, sans-serif';
+                ctx.fillText(achievement.sublabel, x, y + 3);
+
+                ctx.save();
+                const textGradient = ctx.createLinearGradient(x - 40, y, x + 40, y);
+                textGradient.addColorStop(0, achievement.color);
+                textGradient.addColorStop(0.5, '#ffffff');
+                textGradient.addColorStop(1, achievement.color);
+                
+                ctx.fillStyle = textGradient;
+                ctx.font = isHovered ? 'bold 24px Inter, sans-serif' : 'bold 22px Inter, sans-serif';
+                ctx.shadowBlur = isHovered ? 12 : 8;
+                ctx.shadowColor = achievement.glow;
+                ctx.fillText(achievement.value, x, y + 23);
+                ctx.restore();
+            });
+
+            if (!isPaused) {
+                rotation += 0.0015;
+                sphereRotationY += 0.003;
+                sphereRotationX += 0.0012;
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    </script>
+
+<!--planet shape ataraxia END-->
+
+
+ <!--Services-->
+    <section class="hero" id="home">
+        <div class="center">
+            <h1>Services</h1>
+        
+ 
+  <p class="services-subtitle">
+    At Ataraxia, we empower businesses to thrive in the digital age.
+    Through advanced digital marketing, intelligent automation,
+    innovative web development, strategic branding, expert consultation,
+    and content creation, we transform ideas into measurable growth —
+    efficient, modern, and future-ready.
+  </p>
+
+  <!-- Top Row -->
+  <div class="row-top">
+
+    <div class="service-card">
+      <h2>DIGITAL MARKETING</h2>
+      <div class="icon-placeholder">
+        <img src="digital5.png" alt="Digital Marketing">
+      </div>
+      <p>Targeted campaigns and engaging content that attract, convert, and retain customers.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>WEB DEVELOPMENT</h2>
+      <div class="icon-placeholder">
+        <img src="web6.png" alt="Web Development">
+      </div>
+      <p>Modern, responsive, and user-friendly websites that drive results and growth.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>BRANDING</h2>
+      <div class="icon-placeholder">
+        <img src="branding2.png" alt="Branding">
+      </div>
+      <p>Creating impactful brand identities that resonate with your audience.</p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Row -->
+  <div class="row-bottom">
+
+    <div class="service-card">
+      <h2>CONSULTATION</h2>
+      <div class="icon-placeholder">
+        <img src="consultation3.png" alt="Consultation">
+      </div>
+      <p>Expert guidance to optimize strategies and achieve measurable business growth.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>AUTOMATION</h2>
+      <div class="icon-placeholder">
+        <img src="automation1.png" alt="Automation">
+      </div>
+      <p>Streamline workflows and improve efficiency with intelligent automation solutions.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>CONTENT CREATION</h2>
+      <div class="icon-placeholder">
+        <img src="content4.png" alt="Content Creation">
+      </div>
+      <p>High-impact content designed to attract, engage, and convert your target audience.</p>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+        
+
+    <!-- Section 4: Timeline -->
+    <section class="timeline" id="timeline">
+        <h2 class="section-title">Service Flow</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">1.</div>
+                    <h4>Discovery & Strategy</h4>
+                    <p>We start by understanding your goals, challenges, and brand identity. Through consultation and research, we build a tailored strategy that fits your business needs.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">2.</div>
+                    <h4>System & Creative Setup</h4>
+                    <p>Our team designs smart systems and content that align with your brand. From digital marketing frameworks to creative assets — we prepare everything you need to launch effectively.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">3.</div>
+                    <h4>Execution & Optimization</h4>
+                    <p>We bring the plan to life. Campaigns go live, systems run, and data starts rolling in. We continuously monitor and optimize to ensure every move drives me</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">4.</div>
+                    <h4>Reporting & Growth Support</h4>
+                    <p>You get transparent performance reports and ongoing guidance. We refine, scale, and improve your results — helping you grow smarter and faster.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Connect -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info glass">
+                <h3>INITIATE GROWTH SEQUENCE</h3>
+                <p>You're one step away from unlocking a smarter, scalable business system.</p>
+                <p>Our team is ready to analyze your needs, design a custom solution, and activate your path to progress. Enter your details to begin optimization.</p>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61563397108129" class="glass">ⓕ</a>
+                    <a href="https://www.instagram.com/ataraxia_solutions/" class="glass">🅾</a>
+                    <a href="https://x.com/ataraxia_ph" class="glass">𝕏</a>
+                    <a href="#" class="glass">▷</a>
+                </div>
+            </div>
+
+            <form action="connect.php" method="post">
+            <div class="contact-form glass">
+                <div class="form-group">
+                    <label for="name"></label>
+                    <input type="text" id="name" name="name" placeholder="Full Name (Please enter your complete name)" required>
+                </div>
+                <div class="form-group">
+                    <label for="email"></label>
+                    <input type="email" id="email" name="email" placeholder="Email (To receive strategy plan)" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject"></label>
+                    <input type="text" id="subject" name="subject" placeholder="Briefly describe your key business problem" required>
+                </div>
+                <div class="form-group">
+                    <label for="message"></label>
+                    <textarea rows="5" id="message" name="message" placeholder="Describe your main business goal or desired outcome" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Launch Strategy</button>
+            </div>
+
+            </form>
+
+
+        </div>
+    </section>
+
+    <!-- ===================== Footer ===================== -->
+    <section class="footer-contact contact-page">
+
+  <div class="footer-panel">
+    <div class="footer-columns contact-columns">
+
+      <!-- Contact -->
+      <div class="footer-col bordered">
+        <h3>Contact Us</h3>
+        <ul>
+          <li>📧 support.ataraxiasolutions@gmail.com</li>
+          <li>📞 +63 960 693 1097</li>
+          <li>💚 +63 960 693 1097</li>
+          <li>💼 Ataraxia Solutions</li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+         <li><a href="terms.html">Terms & Conditions</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="legal.html">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="footer-copy">© 2025, Ataraxia. All rights reserved</p>
+  </div>
+
+    </section>
+
+    <script>
+    const menuToggle = document.querySelector('.mobile-menu-toggle');
+    const mobileNav = document.querySelector('.mobile-nav');
+
+    menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        mobileNav.classList.toggle('active');
+    });
+    </script>
+
+
+    
+</body>
